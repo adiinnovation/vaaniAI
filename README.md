@@ -1,78 +1,41 @@
-# Vaani AI — English ↔ Malayalam Translator
+# Vaani AI — English ↔ Malayalam Language Companion
 
-A mobile-first progressive web app built with HTML, CSS, Bootstrap 5 and vanilla JavaScript.
+A mobile-first installable Progressive Web App (PWA) built with HTML, CSS, Bootstrap and vanilla JavaScript.
 
-## Features included
-- English ↔ Malayalam text translation using a configurable MyMemory demo endpoint.
-- Language swap, copy, paste, clear, listen and favourite actions.
-- Browser speech recognition where supported, with translation and read-aloud.
-- Camera capture and image upload.
-- Tesseract.js OCR configured for English and Malayalam (`eng+mal`).
-- Translation history and favourites stored locally in the browser.
-- Vocabulary practice and a small quiz.
-- Light/dark theme.
-- PWA manifest and service worker for installability and caching of core app files.
+## Features
+- English ↔ Malayalam translation with long text split into smaller requests; the app no longer imposes a 5,000-character input cap.
+- Voice recognition and read-aloud where supported by the browser/device.
+- Camera capture and OCR for English and Malayalam.
+- Manglish writing: type Malayalam using English letters and convert it into Malayalam script.
+- A bundled 1,000-word English vocabulary library. Search or choose a random word; Malayalam meanings are fetched when selected and cached in the current session.
+- Daily word, vocabulary practice, favourites and translation history.
+- History has no delete or clear-history controls.
+- Light/dark theme, responsive bottom navigation and PWA install support.
+- AdiInnovation branding in the header/footer.
 
-## Important service notes
-This is a working starter project, not a guarantee of production-grade translation or speech recognition.
+## Translation quota note
+The text box has no fixed character limit. Long text is split into provider-sized chunks and translated sequentially. However, the free MyMemory demonstration endpoint has its own external usage limits and availability restrictions. The app cannot remove those provider-side limits. For dependable high-volume or truly unlimited-by-app translation, connect a paid translation provider through your own backend/serverless function. Keep API credentials on the server, never in browser JavaScript.
 
-**Translation:** The default MyMemory endpoint is a public demonstration service with usage limits, availability constraints and privacy considerations. Do not send confidential or sensitive content. For a public production app, create a backend/serverless proxy and connect a provider such as Google Cloud Translation or another service under your own account. Never place private API keys in browser JavaScript.
+## Manglish note
+Manglish conversion uses Google's online transliteration endpoint. It needs an internet connection and may offer alternate spellings or require correction for names and unusual words.
 
-**OCR:** Tesseract.js downloads OCR language data the first time it is used. English and Malayalam language data are requested. OCR quality depends on image clarity, lighting, page angle, font and language data availability. Proofread the extracted text before translating.
+## Vocabulary note
+The 1,000-word library is bundled locally. Malayalam meanings are retrieved on demand through the configured translation provider, so meanings need an internet connection the first time they are requested. This avoids shipping potentially inaccurate manually generated translations.
 
-**Voice:** Web Speech API support differs by browser, operating system and installed speech services. Chrome on Android is a useful first test. Malayalam speech recognition or Malayalam voices may not be available on every device. A cloud speech-to-text / text-to-speech provider may be needed for consistent production support.
+## Install as an app
+Deploy the folder to an HTTPS host. Then:
+- **Android / Chrome:** open the site and tap **Install app** in Vaani AI, or use the browser menu → Install app / Add to Home screen.
+- **iPhone / iPad:** open in Safari → Share → Add to Home Screen.
+- **Desktop Chrome / Edge:** use the Install icon in the address bar or the Vaani AI Install app button.
 
-**Camera and microphone:** Browser camera/microphone permissions require HTTPS or `localhost`. Opening `index.html` directly using `file://` may prevent these features from working.
+The app uses a web manifest and service worker. It is a PWA, not a native APK. To publish in Google Play, a wrapper such as Capacitor can be added and tested.
 
 ## Run locally
-1. Extract the ZIP.
-2. Open the folder in VS Code.
-3. Start a local server. For example, install the VS Code Live Server extension and choose **Open with Live Server**.
-4. Open the local HTTPS/localhost URL in Chrome.
-5. Allow camera and microphone permissions when prompted.
-
-Alternative with Python installed:
+Use VS Code Live Server or run:
 ```bash
 python -m http.server 8000
 ```
-Then open `http://localhost:8000`.
-
-## Translation provider configuration
-Edit `js/translator.js`. The included MyMemory endpoint is configured as a no-key demo. For production, replace the request logic with a call to your own backend endpoint, for example `/api/translate`. The backend should store provider credentials in environment variables and validate requests, rate-limit usage and handle errors.
-
-## Android installation
-1. Deploy the app to an HTTPS host (or use a local HTTPS development environment).
-2. Open the deployed URL in Chrome on Android.
-3. Open the browser menu and choose **Install app** or **Add to Home screen**.
-4. The app can then launch in a standalone app-like window.
-
-A PWA is not the same as a native Android APK. To publish through Google Play, consider wrapping the web app with Capacitor, then test camera, permissions, offline behavior and store requirements.
-
-## Project structure
-```text
-vaani-ai/
-  index.html
-  manifest.webmanifest
-  service-worker.js
-  README.md
-  css/
-    style.css
-    responsive.css
-  js/
-    app.js
-    translator.js
-    voice.js
-    camera.js
-    ocr.js
-    speech.js
-    history.js
-  assets/
-    icons/
-```
+Then open `http://localhost:8000`. Camera and microphone features require HTTPS or localhost.
 
 ## Privacy
-History and favourites are saved in localStorage on the current browser/device. They are not automatically synced between devices. Translation text is sent to the configured translation provider. OCR is performed in the browser after Tesseract.js and language data are downloaded. Review the privacy terms of any provider you configure.
-
-
-## AdiInnovation branding
-The header and footer include the AdiInnovation wordmark, with an enlarged red **V** in `adiinnoVation` and `www.adiinnovation.com` beneath it. The wordmark is built with HTML/CSS so it stays crisp and responsive.
+Translation and Manglish text are sent to their respective online services. Translation history and favourites are stored locally in the browser. Do not submit confidential information.

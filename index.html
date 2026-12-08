@@ -18,17 +18,12 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="#" data-page="home" aria-label="AdiInnovation and Vaani AI home">
-    <span class="adi-logo" aria-label="adiinnovation">
-      <span class="adi-word">adiinno<span class="adi-v">V</span>ation</span>
-      <span class="adi-url">www.adiinnovation.com</span>
-    </span>
-    <span class="brand-divider"></span>
+  <a class="brand" href="#" data-page="home" aria-label="Vaani AI home">
     <span class="brand-mark"><i class="bi bi-translate"></i></span>
-    <span class="vaani-wordmark"><strong>vaani<span>AI</span></strong><small>LANGUAGE COMPANION</small></span>
+    <span class="brand-lockup"><strong>vaani<span>AI</span></strong><small>LANGUAGE COMPANION</small><b class="adi-word">adiinno<span>V</span>ation</b><small class="adi-url">www.adiinnovation.com</small></span>
   </a>
   <div class="top-actions">
-    <span class="connection-pill"><span class="pulse"></span> Ready to translate</span>
+    <button class="btn btn-sm btn-primary install-app-btn" id="installAppBtn"><i class="bi bi-download me-1"></i> Install app</button><span class="connection-pill"><span class="pulse"></span> Ready to translate</span>
     <button class="icon-btn" id="themeToggle" aria-label="Toggle theme"><i class="bi bi-moon-stars"></i></button>
   </div>
 </header>
@@ -82,8 +77,8 @@
       </div>
       <div class="translation-columns">
         <div class="text-side">
-          <div class="text-label"><span>YOUR TEXT</span><span id="charCount">0 / 5000</span></div>
-          <textarea id="sourceText" maxlength="5000" placeholder="Enter text here... / ഇവിടെ എഴുതുക"></textarea>
+          <div class="text-label"><span>YOUR TEXT</span><span id="charCount">0 characters</span></div>
+          <textarea id="sourceText" placeholder="Enter text here... / ഇവിടെ എഴുതുക"></textarea>
           <div class="input-tools">
             <button class="tool-btn" id="clearText"><i class="bi bi-x-circle"></i> Clear</button>
             <button class="tool-btn" id="pasteText"><i class="bi bi-clipboard"></i> Paste</button>
@@ -153,8 +148,36 @@
     <p class="api-hint"><i class="bi bi-lock"></i> OCR runs in your browser using Tesseract.js. Camera access requires HTTPS or localhost.</p>
   </section>
 
+  <section class="page" id="page-manglish">
+    <div class="page-intro"><span class="eyebrow">MANGlish WRITING</span><h1>Type Malayalam in English letters.</h1><p>Write the way you speak — for example, “sugham aano” — and convert it into മലയാളം.</p></div>
+    <div class="panel manglish-panel">
+      <label class="form-label fw-bold" for="manglishInput">Type in Manglish</label>
+      <textarea id="manglishInput" class="form-control manglish-input" rows="5" placeholder="Type here... ഉദാ: ente peru Aneesh aanu"></textarea>
+      <div class="d-flex flex-wrap gap-2 mt-3">
+        <button class="btn btn-primary" id="convertManglish"><i class="bi bi-arrow-left-right me-2"></i>Convert to Malayalam</button>
+        <button class="btn btn-outline-secondary" id="clearManglish">Clear</button>
+      </div>
+      <div class="manglish-output-wrap mt-4">
+        <div class="d-flex justify-content-between align-items-center"><label class="form-label fw-bold">Malayalam output</label><span class="small text-secondary" id="manglishStatus">Ready</span></div>
+        <div id="manglishOutput" class="manglish-output ml-text" aria-live="polite">മലയാളം ഇവിടെ കാണിക്കും</div>
+        <div class="d-flex flex-wrap gap-2 mt-3">
+          <button class="btn btn-outline-primary" id="copyManglish"><i class="bi bi-copy me-2"></i>Copy</button>
+          <button class="btn btn-outline-primary" id="speakManglish"><i class="bi bi-volume-up me-2"></i>Listen</button>
+          <button class="btn btn-outline-primary" id="useManglish"><i class="bi bi-translate me-2"></i>Use in translator</button>
+        </div>
+      </div>
+      <p class="small text-secondary mt-3 mb-0">Manglish conversion uses an online transliteration service. Suggestions can vary; tap or edit the output if needed.</p>
+    </div>
+  </section>
+
   <section class="page" id="page-learn">
     <div class="page-intro"><span class="eyebrow">SMALL STEPS, BIG PROGRESS</span><h1>Grow your vocabulary.</h1><p>Learn useful English words with Malayalam meanings and examples.</p></div>
+    <div class="panel word-library-panel mt-3">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2"><div><span class="eyebrow">YOUR WORD BANK</span><h2 class="h5 mb-1">1,000 English words</h2><p class="small text-secondary mb-0">Search a word to learn its Malayalam meaning.</p></div><span class="badge text-bg-success">1,000 words</span></div>
+      <div class="input-group mt-3"><span class="input-group-text"><i class="bi bi-search"></i></span><input id="vocabSearch" class="form-control" placeholder="Search English words..."><button class="btn btn-outline-secondary" id="randomVocab">Random</button></div>
+      <div id="vocabLibraryList" class="vocab-library-list mt-3"><p class="text-secondary small">Loading word library…</p></div>
+      <div id="vocabLibraryMeaning" class="vocab-library-meaning ml-text mt-3" aria-live="polite">Choose a word to see its Malayalam meaning.</div>
+    </div>
     <div class="panel vocabulary-panel">
       <div class="vocab-top"><span class="eyebrow">TODAY'S WORD</span><span class="round-icon"><i class="bi bi-lightbulb"></i></span></div>
       <div class="vocab-word" id="vocabWord">Grateful</div><div class="vocab-pronunciation" id="vocabPronunciation">/ˈɡreɪt.fəl/</div>
@@ -167,31 +190,24 @@
   </section>
 
   <section class="page" id="page-history">
-    <div class="page-intro history-intro"><div><span class="eyebrow">YOUR PERSONAL LIBRARY</span><h1>Saved translations.</h1><p>Find your recent phrases and favourites on this device.</p></div><button class="btn btn-outline-danger" id="clearHistory"><i class="bi bi-trash me-2"></i>Clear all</button></div>
+    <div class="page-intro history-intro"><div><span class="eyebrow">YOUR PERSONAL LIBRARY</span><h1>Saved translations.</h1><p>Find your recent phrases and favourites on this device.</p></div></div>
     <div class="history-tabs"><button class="history-tab active" data-filter="all">All translations</button><button class="history-tab" data-filter="favourites">Favourites <i class="bi bi-bookmark-heart"></i></button></div>
     <div id="historyList" class="history-list"><div class="empty-state"><i class="bi bi-journal-text"></i><strong>No translations yet</strong><span>Your translations will appear here.</span></div></div>
   </section>
 </main>
-
-<footer class="site-footer">
-  <div class="footer-brand-lockup">
-    <span class="adi-word">adiinno<span class="adi-v">V</span>ation</span>
-    <span class="adi-url">www.adiinnovation.com</span>
-  </div>
-  <p>Vaani AI · English ↔ Malayalam Language Assistant</p>
-  <span class="footer-copy">© <span id="footerYear"></span> AdiInnovation. Built with care.</span>
-</footer>
+<footer class="site-footer"><div><strong class="adi-word">adiinno<span>V</span>ation</strong><small>www.adiinnovation.com</small></div><p>Digital • Data • Finance · Building useful digital experiences</p><small>© <span id="footerYear"></span> AdiInnovation</small></footer>
 
 <nav class="bottom-nav" aria-label="Main navigation">
   <button class="nav-item active" data-page="home"><i class="bi bi-house"></i><span>Home</span></button>
   <button class="nav-item" data-page="translate"><i class="bi bi-translate"></i><span>Translate</span></button>
   <button class="nav-item" data-page="voice"><i class="bi bi-mic"></i><span>Voice</span></button>
+  <button class="nav-item" data-page="manglish"><i class="bi bi-keyboard"></i><span>Manglish</span></button>
   <button class="nav-item" data-page="camera"><i class="bi bi-camera"></i><span>Camera</span></button>
   <button class="nav-item" data-page="history"><i class="bi bi-clock-history"></i><span>History</span></button>
 </nav>
 <div class="toast-container position-fixed bottom-0 end-0 p-3"><div id="appToast" class="toast" role="status"><div class="toast-body" id="toastMessage">Done</div></div></div>
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="js/history.js"></script><script src="js/speech.js"></script><script src="js/translator.js"></script><script src="js/voice.js"></script><script src="js/ocr.js"></script><script src="js/camera.js"></script><script src="js/app.js"></script>
+<script src="js/history.js"></script><script src="js/manglish.js"></script><script src="js/vocabulary.js"></script><script src="js/speech.js"></script><script src="js/translator.js"></script><script src="js/voice.js"></script><script src="js/ocr.js"></script><script src="js/camera.js"></script><script src="js/app.js"></script>
 </body>
 </html>

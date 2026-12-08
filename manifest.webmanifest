@@ -1,21 +1,30 @@
 {
-  "name": "Vaani AI \u2014 English Malayalam Translator",
+  "name": "Vaani AI — English Malayalam Language Companion",
   "short_name": "Vaani AI",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
+  "orientation": "portrait-primary",
   "background_color": "#f5f8fa",
   "theme_color": "#176b87",
-  "description": "English and Malayalam text, voice and camera translator",
+  "description": "Installable English-Malayalam translator, Manglish writer, voice assistant and vocabulary app.",
+  "categories": [
+    "education",
+    "utilities",
+    "productivity"
+  ],
   "icons": [
     {
       "src": "assets/icons/icon-192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "assets/icons/icon-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }
