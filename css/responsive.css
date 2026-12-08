@@ -1,0 +1,18 @@
+@media(max-width:900px){.app-shell{padding:25px 20px}.hero{padding:38px}.hero-art{width:280px;transform:scale(.85);margin-right:-20px}.feature-grid{grid-template-columns:repeat(2,1fr)}.scanner-layout{grid-template-columns:1fr}.camera-stage{height:350px}}
+@media(max-width:600px){body{padding-bottom:83px}.topbar{height:66px;padding:0 16px}.connection-pill{display:none}.app-shell{padding:18px 14px 25px}.hero{padding:27px 23px;min-height:310px;border-radius:20px}.hero h1{font-size:34px}.hero p{font-size:13px;max-width:290px}.hero-art{position:absolute;right:-92px;bottom:-48px;opacity:.34;transform:scale(.8)}.section-heading{margin:27px 0 13px}.feature-grid{gap:9px}.feature-card{padding:14px;min-height:143px}.feature-card small{font-size:10px}.home-bottom-grid{grid-template-columns:1fr;gap:10px}.daily-card,.history-teaser{padding:18px}.page-intro h1{font-size:29px}.page-intro p{font-size:13px}.translator-panel{padding:13px}.language-bar{gap:9px}.language-select select{font-size:13px;max-width:130px}.translation-columns{grid-template-columns:1fr}.text-side+ .text-side{border-left:0;border-top:1px solid var(--line)}.text-side textarea,.translated-output{height:135px}.translate-footer{align-items:flex-start;gap:12px;flex-direction:column}.translate-footer .btn{width:100%}.privacy-hint{font-size:10px}.voice-panel{padding:15px}.voice-results{grid-template-columns:1fr;padding:14px;gap:8px}.voice-divider{transform:rotate(90deg)}.voice-actions .btn{flex:1}.scanner-panel,.ocr-panel{padding:13px}.camera-stage{height:260px}.scanner-controls .btn{font-size:11px;padding:9px 8px}.history-intro{align-items:flex-start;gap:10px;flex-direction:column}.history-intro .btn{font-size:11px}.quiz-options{grid-template-columns:1fr}.vocabulary-panel{padding:23px 16px}.vocab-word{font-size:35px}.bottom-nav{height:68px;gap:0;justify-content:space-around}.nav-item{min-width:0;flex:1;font-size:9px}.nav-item i{font-size:18px}.disclaimer-note{align-items:flex-start;line-height:1.5}}
+@media(min-width:1100px){.app-shell{padding-top:42px}}
+
+@media(max-width:600px){
+  .topbar{padding:0 11px}
+  .brand{gap:8px}
+  .adi-word{font-size:16px;letter-spacing:-.8px}
+  .adi-url{font-size:7px;margin-top:4px}
+  .brand-divider{height:29px;margin:0}
+  .brand-mark{width:34px;height:34px;border-radius:11px;font-size:17px}
+  .vaani-wordmark strong{font-size:15px}
+  .vaani-wordmark small{font-size:6px;letter-spacing:.9px}
+  .site-footer{margin:8px 14px 90px;padding:20px 4px;gap:12px}
+  .footer-brand-lockup .adi-word{font-size:19px}
+  .site-footer p{flex-basis:100%;order:2}
+  .footer-copy{margin-left:0;order:3}
+}
